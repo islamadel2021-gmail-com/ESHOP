@@ -1,0 +1,34 @@
+[
+  {
+    "Name": "EXP",
+	"ArabicName": "توصيل سريع",
+    "Description": "Fastest delivery time",
+	"ArabicDescription": "توصيل سريع في مدة لا تزيد عن يومين",
+    "DeliveryTime": "1-2",
+    "Price": 50
+  },
+  {
+    "Name": "STD",
+	"ArabicName": "توصيل عادي",
+    "Description": "Get it within 5 days",
+	"ArabicDescription": "توصيل عادي في مدةلا تزيد عن خمسة أيام",
+    "DeliveryTime": "3-5",
+    "Price": 30
+  },
+  {
+    "Name": "SLC",
+	"ArabicName": "توصيل رخيص",
+    "Description": "Slower but cheap",
+	"ArabicDescription": "توصيل في مدة لا تزيد عن عشرة أيام",
+    "DeliveryTime": "5-10",
+    "Price": 10
+  },
+  {
+    "Name": "FREE",
+	"ArabicName": "توصيل مجاني",
+    "Description": "Free! You get what you pay for",
+	"ArabicDescription": "توصيل في مدة لا تزيد عن أسبوعين",
+    "DeliveryTime": "7-14",
+    "Price": 0
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "ADD_TO_CART": "أضف إلى السلة",
+  "ADMIN": "مدير النظام",
+  "APPLY_FILTER": "تطبيق الفلترة",
+  "BACK_TO_CATALOG": "الرجوع إلى المنتجات",
+  "BRANDS": "العلامة التجارية",
+  "CATALOG": "المنتجات",
+  "CONTACT": "اتصل بنا",
+  "DASHBOARD": "لوحة الإدارة",
+  "EGP": "ج.م",
+  "ENTER_QUANTITY": "أدخل العدد المطلوب...",
+  "FILTERS": "فلترة",
+  "LOGIN": "تسجيل الدخول",
+  "LOGOUT": "تسجيل خروج",
+  "MY_CART": "سلة مشترياتي",
+  "MY_ORDERS": "طلبات الشراء",
+  "OFFERS": "عروض",
+  "PAGINATOR": {
+    "ITEMS_PER_PAGE": "عدد المنتجات في الصفحة:",
+    "RANGE_LABEL": "{{start}} – {{end}} من {{length}}",
+    "RANGE_LABEL_EMPTY": "0 من {{length}}"
+  },
+  "REGISTER": "إشتراك جديد",
+  "SEARCH_CATALOG": "بحث في المنتجات...",
+  "SORT": "ترتيب",
+  "TYPES": "النوع",
+  "VIEW_DETAILS": "معاينة المنتج"
+}

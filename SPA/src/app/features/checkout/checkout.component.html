@@ -1,0 +1,79 @@
+<div class="flex w-full gap-4">
+  <div class="w-3/4">
+    <mat-stepper
+      (selectionChange)="onStepChange($event)"
+      [linear]="true"
+      #stepper
+      class="space-y-4 rounded-lg border border-gray-200 p-4 bg-white shadow-sm"
+    >
+      <mat-step label="Address" [completed]="completionStatus().address">
+        <div id="address-element" class="mt-2"></div>
+        <div class="flex justify-end mt-1">
+          <mat-checkbox
+            [checked]="isDefaultAddress"
+            (change)="setAsDefaultAddress($event)"
+            >Save as default address</mat-checkbox
+          >
+        </div>
+        <div class="flex justify-between mt-6">
+          <button mat-button routerLink="/catalog" class="text-base">
+            Continue Shopping
+          </button>
+          <button
+            [disabled]="!completionStatus().address"
+            mat-button
+            matStepperNext
+            class="text-base"
+          >
+            Next
+          </button>
+        </div>
+      </mat-step>
+      <mat-step label="Shipping" [completed]="completionStatus().shipping">
+        <app-checkout-delivery
+          (shippingComplete)="handleShippingChange($event)"
+        />
+        <div class="flex justify-between mt-6">
+          <button mat-button matStepperPrevious class="text-base">Back</button>
+          <button
+            [disabled]="!completionStatus().shipping"
+            mat-button
+            matStepperNext
+            class="text-base"
+          >
+            Next
+          </button>
+        </div>
+      </mat-step>
+      <mat-step label="Payment" [completed]="completionStatus().payment">
+        <div id="payment-element" class="mt-2"></div>
+        <div class="flex justify-between mt-6">
+          <button mat-button matStepperPrevious class="text-base">Back</button>
+          <button
+            [disabled]="!completionStatus().payment"
+            mat-button
+            matStepperNext
+            class="text-base"
+          >
+            Next
+          </button>
+        </div>
+      </mat-step>
+      <mat-step label="Confirmation">
+        <app-checkout-review [confirmationToken]="confirmationToken" />
+        <div class="flex justify-between mt-6">
+          <button mat-button matStepperPrevious class="text-base">Back</button>
+          <button
+            (click)="checkout(stepper)"
+            mat-flat-button
+            matStepperNext
+            class="text-base"
+          >
+            Pay {{ cartService.totals()?.total }} EGP
+          </button>
+        </div>
+      </mat-step>
+    </mat-stepper>
+  </div>
+  <div class="w-1/4"><app-order-summary /></div>
+</div>

@@ -1,0 +1,37 @@
+<mat-card class="max-w-lg mx-auto mt-28 p-4 bg-white">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div class="text-center mb-4">
+      <p class="text-3xl font-semibold">Register</p>
+    </div>
+    <app-text-input placeholder="First name" formControlName="firstName" />
+    <app-text-input placeholder="Last name" formControlName="lastName" />
+    <app-text-input placeholder="Email" formControlName="email" type="email" />
+    <app-text-input
+      placeholder="Password"
+      formControlName="password"
+      type="password"
+    />
+    @if (validationerrors) {
+    <div class="mb-3 p-4 bg-red-100 text-red-600">
+      <ul class="list-disc px-3">
+        @for (error of validationerrors; track $index) {
+        <li>{{ error }}</li>
+        }
+      </ul>
+    </div>
+    }
+    <button
+      mat-flat-button
+      type="submit"
+      [disabled]="registerForm.invalid"
+      class="w-full py-1 text-base"
+      [ngClass]="{
+        'mt-4':
+          registerForm.get('password')?.hasError('pattern') &&
+          registerForm.get('password')?.touched
+      }"
+    >
+      Register
+    </button>
+  </form>
+</mat-card>

@@ -1,0 +1,13 @@
+<div class="mx-auto max-w-screen-xl mt-5 bg-red-100 p-4 rounded-lg">
+  <p class="text-2xl font-semibold mb-4">Internal server error</p>
+  @if (error) {
+  <p class="text-red-800 text-xl">Error: {{ error.message }}</p>
+  <p class="text-xl mb-2">This error comes from the server, not Angular</p>
+  <p class="text-xl font-semibold mb-2">Stack trace</p>
+  <mat-card class="p-4 bg-black">
+    <code class="text-white text-lg block whitespace-pre-wrap">{{
+      error.details
+    }}</code>
+  </mat-card>
+  }
+</div>

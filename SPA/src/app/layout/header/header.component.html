@@ -1,0 +1,98 @@
+<mat-toolbar color="primary" class="border-b shadow-md p-3 fixed top-0 z-50">
+  <div
+    [ngClass]="translationService.direction"
+    class="flex align-middle items-center justify-between w-full max-w-screen-2xl mx-auto"
+  >
+    <a routerLink="/" class="ltr text-3xl font-bold uppercase cursor-pointer">
+      <mat-icon class="font-bold">shopping_cart</mat-icon>Eshop
+    </a>
+    <nav class="flex gap-4 my-2 uppercase text-2xl font-medium ml-6">
+      <button routerLink="/catalog" routerLinkActive="active">
+        {{ "CATALOG" | translate }}
+      </button>
+      <button routerLink="/offers" routerLinkActive="active">
+        {{ "OFFERS" | translate }}
+      </button>
+      <button routerLink="/contact" routerLinkActive="active">
+        {{ "CONTACT" | translate }}
+      </button>
+      <button *isAdmin routerLink="/admin" routerLinkActive="active">
+        {{ "ADMIN" | translate }}
+      </button>
+    </nav>
+    <div class="flex gap-5 align-middle uppercase mt-1">
+      @if (translationService.getCurrentLanguage() === "en") {
+      <button
+        class="mb-2"
+        style="font-family: 'JF-Flat'"
+        (click)="switchLang('ar')"
+      >
+        عربي
+      </button>
+      } @else {
+      <button
+        class="mb-2"
+        style="font-family: 'Cairo'"
+        (click)="switchLang('en')"
+      >
+        English
+      </button>
+      }
+      <button
+        routerLink="/cart"
+        routerLinkActive="active"
+        matBadge="{{ cartService.itemsCount() }}"
+        class="custom-badge mt-1"
+      >
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+      <div>
+        @if(accountService.currentUser()) {
+        <button [matMenuTriggerFor]="menu" class="text-base" mat-button>
+          <mat-icon>arrow_drop_down</mat-icon>
+          <span>{{ accountService.currentUser()?.email }}</span>
+        </button>
+        } @else {
+        <button
+          [style]="translationService.getStyle('18px', '500')"
+          routerLink="/account/login"
+          class="text-base"
+          mat-button
+        >
+          {{ "LOGIN" | translate }}
+        </button>
+        <button
+          [style]="translationService.getStyle('18px', '500')"
+          routerLink="/account/register"
+          class="text-base"
+          mat-button
+        >
+          {{ "REGISTER" | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+</mat-toolbar>
+@if (loadingService.loading) {
+<mat-progress-bar
+  mode="indeterminate"
+  class="fixed top-16 z-50"
+></mat-progress-bar>
+}
+
+<mat-menu #menu="matMenu" class="px-6">
+  <button mat-menu-item routerLink="/cart">
+    <mat-icon class="text-2xl leading-none">shopping_cart</mat-icon>
+    {{ "MY_CART" | translate }}
+  </button>
+  <button mat-menu-item routerLink="/orders">
+    <mat-icon class="text-2xl leading-none">list</mat-icon>
+    {{ "MY_ORDERS" | translate }}
+  </button>
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="logout()">
+    <mat-icon class="text-2xl leading-none">logout</mat-icon>
+    {{ "LOGOUT" | translate }}
+  </button>
+</mat-menu>

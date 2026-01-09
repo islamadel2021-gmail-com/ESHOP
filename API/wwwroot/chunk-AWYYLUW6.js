@@ -1,0 +1,1 @@
+import{d as o}from"./chunk-ZTRPXBCZ.js";import{j as a}from"./chunk-G6JJB3D7.js";import{ea as e}from"./chunk-UR5MTA7Y.js";var s=(u,n)=>{let c=e(a),t=localStorage.getItem("e-d"),r=null;return t&&(r=o.decryptData(t)),r?!0:(c.navigate(["/account/login"],{queryParams:{returnUrl:n.url}}),!1)};export{s as a};

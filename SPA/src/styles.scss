@@ -1,0 +1,101 @@
+@use "@angular/material" as mat;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$rose-palette,
+        tertiary: mat.$violet-palette,
+        theme-type: light,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  background: var(
+    --mat-toolbar-container-background-color,
+    var(--mat-sys-surface)
+  );
+}
+
+.container-fluid {
+  @apply w-full px-4 mx-auto;
+}
+
+:root {
+  @include mat.paginator-overrides(
+    (
+      select-trigger-text-size: text-base,
+      container-size: text-base,
+    )
+  );
+
+  .mdc-notched-outline__notch {
+    border-right-style: none !important;
+  }
+
+  .custom .mat-mdc-text-field-wrapper {
+    height: 43px !important;
+    width: 160% !important;
+    margin-left: -40% !important;
+    padding-bottom: -15px !important;
+    font-size: large !important;
+  }
+
+  .custom .mat-mdc-form-field-infix {
+    padding-top: 10px !important;
+  }
+
+  .pz-zoom-button.pz-zoom-control-position-bottom[_ngcontent-ng-c3884157822] {
+    right: 10px !important;
+    left: auto !important;
+  }
+
+  @font-face {
+    font-family: "JF-Flat";
+    src: url("/fonts/JF-Flat-Regular.ttf");
+  }
+
+  @font-face {
+    font-family: "Cairo";
+    src: url("/fonts/Cairo-Regular.ttf");
+  }
+
+  .ltr {
+    direction: ltr;
+    text-align: left;
+    font-family: "Cairo";
+  }
+
+  .rtl {
+    direction: rtl;
+    text-align: right;
+    font-family: "JF-Flat";
+  }
+}
+
+.snackbar-error {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: var(--mat-sys-primary),
+      supporting-text-weight: 500,
+      button-color: var(--mat-sys-surface),
+    )
+  );
+}
+
+.snackbar-success {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: green,
+      supporting-text-weight: 500,
+      button-color: var(--mat-sys-surface),
+    )
+  );
+}

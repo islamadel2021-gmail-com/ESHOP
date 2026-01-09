@@ -1,0 +1,115 @@
+@if (order) {
+<mat-card class="bg-white py-3 shadow-md max-w-screen-lg mx-auto">
+  <div #orderSummary class="px-4 w-full">
+    <div>
+      <h2 class="text-2xl text-center font-semibold">
+        Order summary for order #{{ order.id }}
+      </h2>
+    </div>
+    <div class="mt-4 py-3 border-t border-gray-200 flex gap-40">
+      <div class="space-y-2">
+        <h4 class="text-lg font-semibold">Shipping And Payment information</h4>
+        <dl>
+          <dt class="font-medium">Shipping address</dt>
+          <dd class="mt-1 font-light">{{ order.shippingAddress | address }}</dd>
+        </dl>
+        <dl>
+          <dt class="font-medium">Payment details</dt>
+          <dd class="mt-1 font-light">
+            {{ order.paymentSummary | paymentCard }}
+          </dd>
+        </dl>
+      </div>
+      <div class="space-y-2">
+        <h4 class="text-lg font-semibold">Order details</h4>
+        <dl>
+          <dt class="font-medium">Email address : {{ order.buyerEmail }}</dt>
+        </dl>
+        <dl>
+          <dt class="font-medium">Order status : {{ order.status }}</dt>
+        </dl>
+        <dl>
+          <dt class="font-medium">
+            Order date : {{ order.orderDate | date : "d-MMMM-y HH:mm:ss" }}
+          </dt>
+        </dl>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <div class="border-y border-gray-200">
+        <table class="w-full text-center">
+          <tbody class="divide-y divide-gray-200">
+            @for (item of order.orderItems; track item.productId) {
+            <tr>
+              <td class="py-4">
+                <div class="flex items-center gap-4">
+                  <img
+                    src="{{ item.pictureUrl }}"
+                    alt="product image"
+                    class="w-10 h-10"
+                  />
+                  <span>{{ item.productName }}</span>
+                </div>
+              </td>
+              <td class="p-4">x{{ item.quantity }}</td>
+              <td class="p-4 text-right">
+                {{ item.price / 100 | number : "1.2-2" }}
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="space-y-4 rounded-lg border-y border-gray-200 p-4 bg-white">
+      <p class="text-xl font-semibold">Order summary</p>
+      <div class="space-y-4">
+        <div class="space-y-2">
+          <dl class="flex items-center justify-between gap-4">
+            <dt class="font-medium text-gray-600">Subtotal</dt>
+            <dd class="font-medium text-gray-900">
+              {{ order.subtotal / 100 | number : "1.2-2" }}
+            </dd>
+          </dl>
+          <dl class="flex items-center justify-between gap-4">
+            <dt class="font-medium text-gray-600">Discount</dt>
+            <dd class="font-medium text-green-700">
+              -{{ order.discount | number : "1.2-2" }}
+            </dd>
+          </dl>
+          <dl class="flex items-center justify-between gap-4">
+            <dt class="font-medium text-gray-600">Delivery fee</dt>
+            <dd class="font-medium text-gray-900">
+              {{ order.shippingPrice | number : "1.2-2" }}
+            </dd>
+          </dl>
+        </div>
+
+        <dl
+          class="flex items-center justify-between gap-4 border-t border-gray-200 pt-2"
+        >
+          <dt class="text-base text-gray-900">Total</dt>
+          <dd class="text-base text-gray-900">
+            {{ order.total / 100 | number : "1.2-2" }} EGP
+          </dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</mat-card>
+<div class="flex justify-between">
+  <button
+    (click)="onReturn()"
+    class="text-base ml-12 mt-4"
+    routerLink="/orders"
+    mat-flat-button
+  >
+    {{ buttonText }}
+  </button>
+  <button (click)="printOrder()" class="text-base mr-12 mt-4" mat-flat-button>
+    Print order
+  </button>
+</div>
+}

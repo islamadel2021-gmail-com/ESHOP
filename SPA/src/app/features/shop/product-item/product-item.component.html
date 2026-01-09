@@ -1,0 +1,49 @@
+@if (product) {
+<mat-card [dir]="translationService.direction">
+  <div
+    class="flex justify-center items-center h-96 p-2 bg-white rounded-b-none rounded-2xl"
+  >
+    <img
+      class="cursor-pointer"
+      routerLink="/catalog/product/{{ product.id }}"
+      src="{{ product.pictureUrl }}"
+      alt="{{ product.name }}"
+    />
+  </div>
+  <mat-card-content class="mt-2">
+    <p
+      [ngClass]="translationService.direction"
+      class="text-md font-bold uppercase"
+    >
+      @if (translationService.getCurrentLanguage() === "en") {
+      {{ product.name | slice : 0 : 32 }}
+      } @else {
+      {{ product.arabicName | slice : 0 : 32 }}
+      }
+    </p>
+    <p
+      ngClass="{{ translationService.direction }}"
+      class="text-md text-gray-600"
+    >
+      {{ product.price / 100 }} {{ "EGP" | translate }}
+    </p>
+  </mat-card-content>
+  <mat-card-actions class="flex justify-between uppercase">
+    <button
+      [style]="translationService.getStyle('14px', '600')"
+      mat-button
+      routerLink="/catalog/product/{{ product.id }}"
+    >
+      {{ "VIEW_DETAILS" | translate }} <mat-icon>preview</mat-icon>
+    </button>
+    <button
+      [style]="translationService.getStyle('14px', '600')"
+      mat-button
+      (click)="cartService.addItemToCart(product)"
+    >
+      <mat-icon>add_shopping_cart</mat-icon>
+      {{ "ADD_TO_CART" | translate }}
+    </button>
+  </mat-card-actions>
+</mat-card>
+}

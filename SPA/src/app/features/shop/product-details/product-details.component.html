@@ -1,0 +1,115 @@
+@if (product) {
+<section class="py-4">
+  <div class="max-w-screen-2xl px-4 mx-auto">
+    <div class="grid grid-cols-2 gap-8">
+      <div
+        class="max-w-screen-2xl w-full mx-auto bg-white border-2 border-solid p-2 rounded-xl"
+        style="border-color: var(--mat-sys-primary)"
+      >
+        <pinch-zoom backgroundColor="#fff">
+          <img
+            class="mx-auto"
+            src="{{ product.pictureUrl }}"
+            alt="product image"
+          />
+        </pinch-zoom>
+      </div>
+
+      <div>
+        <p
+          [ngClass]="translationService.direction"
+          [style]="translationService.getStyle('20px', '500')"
+        >
+          @if (translationService.getCurrentLanguage() === "en") {
+          {{ product.name }}
+          } @else {
+          {{ product.arabicName }}
+          }
+        </p>
+        @if (quantityInCart>0) {
+        <p
+          class="text-gray-600 mt-2"
+          [ngClass]="translationService.direction"
+          [style]="translationService.getStyle('17px', '500')"
+        >
+          @if (translationService.getCurrentLanguage() === "en") { You have
+          {{ quantityInCart }} of this item in your cart } @else { يوجد لديك
+          {{ quantityInCart }} من هذا العنصر في سلة التسوق }
+        </p>
+        }
+
+        <div class="mt-4">
+          <p
+            [ngClass]="translationService.direction"
+            [style]="translationService.getStyle('14px', '500')"
+            class="text-2xl font-extrabold text-gray-900"
+          >
+            {{ product.price / 100 }} {{ "EGP" | translate }}
+          </p>
+        </div>
+
+        <div
+          class="flex gap-4 mt-6 ml-7"
+          [ngClass]="{
+            'flex-row': translationService.direction === 'ltr',
+            'flex-row-reverse': translationService.direction === 'rtl'
+          }"
+        >
+          <mat-form-field
+            appearance="outline"
+            class="custom w-1/5"
+            [ngClass]="{
+              'ml-6': translationService.direction === 'ltr',
+              'mr-6': translationService.direction === 'rtl'
+            }"
+          >
+            <input
+              min="0"
+              matInput
+              type="number"
+              placeholder="{{ 'ENTER_QUANTITY' | translate }}"
+              [dir]="translationService.direction"
+              [style]="translationService.getStyle('16px', '500')"
+              [(ngModel)]="quantity"
+            />
+          </mat-form-field>
+          <button
+            [style]="translationService.getStyle()"
+            (click)="updateCart()"
+            mat-flat-button
+            class="text-base"
+            [ngClass]="{
+              'ml-6': translationService.direction === 'ltr',
+              'mr-12': translationService.direction === 'rtl'
+            }"
+          >
+            <mat-icon>shopping_cart</mat-icon>
+            {{ getButtonText() }}
+          </button>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <p
+          [ngClass]="translationService.direction"
+          [style]="translationService.getStyle('18px', '500')"
+          class="mt-6 text-gray-600"
+        >
+          @if (translationService.getCurrentLanguage() === "en") {
+          {{ product.description }} } @else { {{ product.arabicDescription }}
+          }
+        </p>
+      </div>
+    </div>
+    <button
+      [style]="translationService.getStyle()"
+      routerLink="/"
+      mat-flat-button
+      class="ml-2 mt-3 bg-orange-600 text-base"
+    >
+      <mat-icon>arrow_back</mat-icon>
+      {{ "BACK_TO_CATALOG" | translate }}
+    </button>
+  </div>
+</section>
+}

@@ -1,0 +1,28 @@
+{
+  "ADD_TO_CART": "ADD TO CART",
+  "ADMIN": "ADMIN",
+  "APPLY_FILTER": "Apply Filters",
+  "BACK_TO_CATALOG": "Back to catalog",
+  "BRANDS": "Brands",
+  "CATALOG": "CATALOG",
+  "CONTACT": "CONTACT",
+  "DASHBOARD": "DASHBOARD",
+  "EGP": "EGP",
+  "ENTER_QUANTITY": "Enter quantity...",
+  "FILTERS": "Filters",
+  "LOGIN": "LOGIN",
+  "LOGOUT": "LOGOUT",
+  "MY_CART": "My Cart",
+  "MY_ORDERS": "My Orders",
+  "OFFERS": "OFFERS",
+  "PAGINATOR": {
+    "ITEMS_PER_PAGE": "Items per page:",
+    "RANGE_LABEL": "{{start}} – {{end}} of {{length}}",
+    "RANGE_LABEL_EMPTY": "0 of {{length}}"
+  },
+  "REGISTER": "REGISTER",
+  "SEARCH_CATALOG": "Search Catalog...",
+  "SORT": "Sort",
+  "TYPES": "Types",
+  "VIEW_DETAILS": "VIEW DETAILS"
+}

@@ -1,0 +1,40 @@
+<div class="rounded-lg border border-gray-200 bg-white p-3 shadow-sm mb-2">
+  <div class="flex items-center justify-between">
+    <a routerLink="/catalog/product/{{ item().id }}" class="shrink order-1">
+      <img
+        src="{{ item().pictureUrl }}"
+        alt="product image"
+        class="w-20 h-20 object-contain object-center"
+      />
+    </a>
+    <div class="flex items-center justify-between order-3">
+      <div class="flex items-center align-middle gap-4">
+        <button mat-icon-button (click)="decrementQuantity()">
+          <mat-icon class="text-red-600">remove</mat-icon>
+        </button>
+
+        <div class="text-xl mb-2">{{ item().quantity }}</div>
+
+        <button mat-icon-button (click)="incrementQuantity()">
+          <mat-icon class="text-green-600">add</mat-icon>
+        </button>
+      </div>
+
+      <div class="text-end order-4 w-32">
+        <p class="text-lg">{{ (item().price / 100) * item().quantity }} EGP</p>
+      </div>
+    </div>
+    <div class="gap-4 order-4">
+      <button mat-button (click)="removeItemFromCart()" color="warn text-base">
+        <mat-icon>delete</mat-icon>
+        Remove
+      </button>
+    </div>
+
+    <div class="w-full order-2 max-w-md">
+      <a routerLink="/catalog/product/{{ item().id }}" class="text-lg">
+        {{ item().name }}
+      </a>
+    </div>
+  </div>
+</div>

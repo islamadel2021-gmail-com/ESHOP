@@ -1,0 +1,36 @@
+<div>
+  <h3
+    [ngClass]="translationService.direction"
+    class="text-3xl text-center py-3"
+  >
+    {{ "FILTERS" | translate }}
+  </h3>
+  <mat-divider></mat-divider>
+  <div [ngClass]="translationService.direction" class="flex p-2">
+    <div class="w-1/2">
+      <h4 class="font-semibold text-xl">{{ "BRANDS" | translate }}</h4>
+      <mat-selection-list [(ngModel)]="selectedBrands" [multiple]="true">
+        @for (brand of productService.brands; track $index) {
+        <mat-list-option [value]="brand">{{ brand }}</mat-list-option>
+        }
+      </mat-selection-list>
+    </div>
+    <div class="w-1/2">
+      <h4 class="font-semibold text-xl">{{ "TYPES" | translate }}</h4>
+      <mat-selection-list [(ngModel)]="selectedTypes" [multiple]="true">
+        @for (type of productService.types; track $index) {
+        <mat-list-option [value]="type">{{ type }}</mat-list-option>
+        }
+      </mat-selection-list>
+    </div>
+  </div>
+  <div [dir]="translationService.direction" class="flex justify-end p-3">
+    <button
+      [style]="translationService.getStyle()"
+      mat-flat-button
+      (click)="applyFilters()"
+    >
+      {{ "APPLY_FILTER" | translate }}
+    </button>
+  </div>
+</div>

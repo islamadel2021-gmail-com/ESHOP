@@ -1,0 +1,20 @@
+<mat-form-field appearance="outline" class="w-full mb-2">
+  <input
+    [formControl]="control"
+    type="{{ type }}"
+    placeholder="{{ placeholder }}"
+    matInput
+  />
+  @if (control.hasError('required')) {
+  <mat-error class="text-sm font-semibold"
+    >{{ placeholder }} is required</mat-error
+  >
+  } @if (control.hasError('email')) {
+  <mat-error class="text-sm font-semibold">Email is invalid</mat-error>
+  } @if (control.hasError('pattern')&&controlDir.name==="password") {
+  <mat-error class="text-sm font-semibold"
+    >Password must contain at least one uppercase letter and one number and
+    special character</mat-error
+  >
+  }
+</mat-form-field>
